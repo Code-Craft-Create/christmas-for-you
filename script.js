@@ -33,34 +33,73 @@
     return [c, x];
   }
 
-  // Rotes Papier mit handgetupften Punkten, wie auf den Tassen
+  // Ein Tannenzweig: gebogener Stiel, Nadeln zu beiden Seiten
+  function tannenzweig(x, laenge, farbe, bogen) {
+    const n = Math.round(laenge / 3.1);
+    const y = d => bogen * d * d / laenge;
+    x.strokeStyle = farbe;
+    x.lineCap = 'round';
+    x.lineWidth = 1.9;
+    x.beginPath();
+    for (let i = -3; i <= n; i++) x.lineTo(laenge * i / n, y(laenge * i / n));
+    x.stroke();
+    x.lineWidth = 1.35;
+    x.beginPath();
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, d = laenge * t, nadel = (13 * (1 - t) ** 0.6 + 4) * zufall(0.86, 1.1);
+      for (const seite of [-1, 1]) {
+        const w = seite * zufall(0.72, 0.9) * (1 - 0.45 * t) + 2 * bogen * t;
+        x.moveTo(d, y(d));
+        x.lineTo(d + nadel * Math.cos(w), y(d) + nadel * Math.sin(w));
+      }
+    }
+    x.stroke();
+  }
+
+  function beeren(x) {
+    for (const [bx, by, r] of [[-4, 0, 3.6], [3.5, -3, 3.2], [2.5, 4.5, 3.4]]) {
+      x.fillStyle = '#c4473a';
+      x.beginPath();
+      x.arc(bx, by, r, 0, 7);
+      x.fill();
+      x.fillStyle = 'rgba(255,240,225,.75)';
+      x.beginPath();
+      x.arc(bx - 1.1, by - 1.2, 0.8, 0, 7);
+      x.fill();
+    }
+  }
+
+  // Tannengrünes Papier mit verstreuten Zweigen und Beeren
   function papierMalen() {
     const [c, x] = neueLeinwand(breite, hoehe);
-    x.fillStyle = '#b02a2c';
+    x.fillStyle = '#1d4633';
     x.fillRect(0, 0, breite, hoehe);
-    const abstand = 58;
+    const spalte = breite / Math.max(4, Math.round(breite / 88)), zeile = 76;
+    const farben = ['#6f9c78', '#b9cfae', '#4c7d5d'];
     let reihe = 0;
-    for (let py = 6; py < hoehe + abstand; py += abstand * 0.82, reihe++) {
-      for (let px = reihe % 2 ? abstand / 2 : 0; px < breite + abstand; px += abstand) {
-        const mx = px + zufall(-5, 5), my = py + zufall(-5, 5), r = zufall(8, 12.5);
-        x.beginPath();
-        const p1 = zufall(0, 6), p2 = zufall(0, 6);
-        for (let i = 0; i < 36; i++) {
-          const w = i / 36 * Math.PI * 2;
-          const rr = r * (1 + 0.07 * Math.sin(2 * w + p1) + 0.035 * Math.sin(3 * w + p2));
-          x.lineTo(mx + Math.cos(w) * rr, my + Math.sin(w) * rr);
-        }
-        x.fillStyle = '#f1e2cf';
-        x.fill();
+    for (let py = 0; py < hoehe + zeile; py += zeile, reihe++) {
+      let nr = reihe;
+      for (let px = reihe % 2 ? 0 : spalte / 2; px < breite + spalte; px += spalte, nr++) {
+        const laenge = zufall(46, 56);
+        x.save();
+        x.translate(px + zufall(-5, 5), py + zufall(-5, 5));
+        // Nachbarn zeigen in verschiedene Richtungen
+        x.rotate((nr * 2.4 + reihe * 1.1) % (Math.PI * 2) + zufall(-0.25, 0.25));
+        x.save();
+        x.translate(-laenge / 2, 0);
+        tannenzweig(x, laenge, farben[(nr + reihe) % 3], zufall(-0.22, 0.22));
+        x.restore();
+        if ((nr + reihe * 2) % 3 === 0) { x.translate(-laenge / 2 - 2, 0); beeren(x); }
+        x.restore();
       }
     }
     // zwei weiche Falzkanten
     for (const fx of [breite * 0.2, breite * 0.83]) {
       const g = x.createLinearGradient(fx - 16, 0, fx + 16, 0);
       g.addColorStop(0, 'rgba(255,255,255,0)');
-      g.addColorStop(0.49, 'rgba(255,255,255,.13)');
-      g.addColorStop(0.51, 'rgba(60,0,0,.2)');
-      g.addColorStop(1, 'rgba(60,0,0,0)');
+      g.addColorStop(0.49, 'rgba(255,255,255,.09)');
+      g.addColorStop(0.51, 'rgba(0,20,10,.24)');
+      g.addColorStop(1, 'rgba(0,20,10,0)');
       x.fillStyle = g;
       x.fillRect(fx - 16, 0, 32, hoehe);
     }
@@ -395,7 +434,7 @@
     const umriss = linie([...links, ...kerbe, ...rechts.slice().reverse()]);
     umriss.closePath();
     x.save();
-    x.shadowColor = 'rgba(50,0,0,.4)';
+    x.shadowColor = 'rgba(0,20,10,.5)';
     x.shadowBlur = 7 * dichte;
     x.shadowOffsetY = 3 * dichte;
     x.fillStyle = '#f1e6d2';
