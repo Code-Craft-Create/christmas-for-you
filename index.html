@@ -1,3 +1,74 @@
 <!DOCTYPE html>
-<html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Für dich</title></head>
-<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#b02a2c;color:#f1e6d2;font:24px sans-serif">Bald ist es so weit.</body></html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#b02a2c">
+<title>Für dich</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23b02a2c'/><path d='M13 0h6v32h-6zM0 13h32v6H0z' fill='%23f1e6d2'/></svg>">
+<link rel="preload" href="schriften/caprasimo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('verpackt')</script>
+</head>
+<body>
+
+<main id="inhalt">
+  <header class="glasur">
+    <div class="glasur-text">
+      <p class="gruss">Frohe Weihnachten</p>
+      <h1>Zwei Nachmittage töpfern</h1>
+      <p class="mit">mit Ester Käser in ihrer Töpferwerkstatt</p>
+    </div>
+    <!-- Die Glasur läuft über den rohen Ton, wie bei Esters blauen Bechern -->
+    <svg class="glasur-rand" viewBox="0 0 375 64" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H375V22C362 24 356 44 334 45C309 46 306 20 288 19C268 18 264 57 236 58C207 59 204 25 184 24C165 23 160 41 137 42C113 43 110 16 92 16C72 16 68 51 42 52C20 53 12 34 0 32Z"/>
+    </svg>
+  </header>
+
+  <img class="held" src="fotos/blumenkugel.jpg" width="1114" height="990" alt="Eine Kugel aus hellem Ton, besetzt mit handgeformten Blüten">
+
+  <section class="brief">
+    <h2>Die kleine Tasse ist erst der Anfang</h2>
+    <p>Ich schenke dir zwei Nachmittage mit Ester Käser, in ihrer eigenen Töpferwerkstatt. Ester zeigt dir, wie es geht, und du formst mit deinen Händen, was dir gefällt.</p>
+  </section>
+
+  <img class="foto" src="fotos/regal.jpg" width="1110" height="880" alt="Becher und Schalen in Blau, Beige und mit Leopardenmuster auf weissem Leinen">
+
+  <section class="brief">
+    <p>Eine Schale, eine Vase oder noch eine Tasse: Was entsteht, entscheidest du.</p>
+  </section>
+
+  <img class="foto" src="fotos/markt.jpg" width="900" height="702" alt="Ein Tisch voller Keramik: Tassen, Krüge, Schalen und eine Platte mit kleinen Rosen">
+
+  <footer class="schluss">
+    <p>Ich freue mich auf alles, was du nach Hause bringst.</p>
+    <p class="name">Dein David</p>
+    <button type="button" id="nochmals">Nochmals einpacken</button>
+  </footer>
+</main>
+
+<div id="paket">
+  <canvas id="papier" aria-hidden="true"></canvas>
+  <div class="band band-quer" aria-hidden="true"></div>
+  <div class="band band-hoch" aria-hidden="true"></div>
+  <button type="button" id="schleife" aria-label="Schleife lösen">
+    <svg viewBox="-150 -110 300 330" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#fbf4e6"/><stop offset=".6" stop-color="#ecdfc7"/><stop offset="1" stop-color="#c9b594"/></linearGradient>
+        <linearGradient id="g2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c4ae8b"/><stop offset=".25" stop-color="#efe3cd"/><stop offset="1" stop-color="#f8f0e0"/></linearGradient>
+      </defs>
+      <g id="ende-l"><path fill="url(#g2)" d="M-14 4C-24 50-62 84-70 150L-50 141L-34 156C-28 100 4 60 10 8Z"/><path class="naht" d="M-18 20C-28 60-58 92-64 142M4 20C-4 62-30 100-38 146"/></g>
+      <g id="ende-r"><path fill="url(#g2)" d="M-10 8C-4 66 30 110 36 182L54 167L74 176C68 104 24 60 14 4Z"/><path class="naht" d="M-3 22C6 72 34 114 42 172M16 20C28 66 60 108 67 168"/></g>
+      <g id="oese-l"><path fill="#b8a27e" d="M0 0C-34-38-92-62-112-40C-128-20-86 14 0 6Z"/><path fill="url(#g1)" d="M0-10C-40-70-118-98-136-58C-150-20-98 34 0 14C-60 12-112-14-106-38C-98-58-44-36 0 2Z"/><path class="naht" d="M-8-12C-46-62-112-86-128-54C-138-24-92 22-14 12"/></g>
+      <g id="oese-r"><g transform="scale(-1 1)"><path fill="#b8a27e" d="M0 0C-34-38-92-62-112-40C-128-20-86 14 0 6Z"/><path fill="url(#g1)" d="M0-10C-40-70-118-98-136-58C-150-20-98 34 0 14C-60 12-112-14-106-38C-98-58-44-36 0 2Z"/><path class="naht" d="M-8-12C-46-62-112-86-128-54C-138-24-92 22-14 12"/></g></g>
+      <g id="knoten"><path fill="url(#g1)" d="M-19-17C-8-23 10-23 19-16C24-4 23 10 18 19C8 24-10 24-18 18C-23 8-23-6-19-17Z"/><path class="naht" d="M-9-17C-5-6-6 8-9 18M8-18C5-6 6 8 9 18"/></g>
+    </svg>
+  </button>
+  <p class="anhaenger" aria-hidden="true"><span>Für dich</span></p>
+  <p id="hinweis" role="status">Zieh an der Schleife</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

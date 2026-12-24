@@ -1,0 +1,74 @@
+@font-face{font-family:Caprasimo;src:url(schriften/caprasimo-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(schriften/alegreya-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(schriften/alegreya-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --glasur:#8ea8c9;      /* blaue Glasur */
+  --ton:#d9c3a5;         /* roher Ton */
+  --tinte:#24324a;       /* Kobalt, wie die gestreifte Tasse */
+  --papier:#b02a2c;      /* Rot der Fliegenpilze */
+  --band:#f1e6d2;        /* Leinenband */
+  --rand:max(24px,env(safe-area-inset-left));
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ton);-webkit-text-size-adjust:100%}
+html.verpackt{background:var(--papier)}
+html.verpackt,html.verpackt body{overflow:hidden;overscroll-behavior:none}
+body{color:var(--tinte);font:400 21px/1.45 "Alegreya Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+
+/* ---------- Geschenk ---------- */
+main{max-width:560px;margin:0 auto;background:var(--ton);overflow:hidden}
+.glasur{position:relative;z-index:1;background:var(--glasur)}
+.glasur-text{padding:calc(36px + env(safe-area-inset-top)) var(--rand) 14px}
+.gruss{font-weight:700}
+h1,h2,.name,.anhaenger{font-family:Caprasimo,Georgia,serif;font-weight:400}
+h1{font-size:clamp(42px,13.2vw,66px);line-height:1;letter-spacing:-.015em;margin:12px 0 16px;text-wrap:balance;
+  /* in den Ton gestempelt */
+  text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.mit{font-size:23px;line-height:1.3;text-wrap:balance}
+.glasur-rand{position:absolute;top:calc(100% - 1px);left:0;width:100%;height:64px;fill:var(--glasur);filter:drop-shadow(0 3px 2px rgba(60,40,20,.28))}
+.held{width:100%;height:auto}
+.brief{padding:44px var(--rand)}
+h2{font-size:33px;line-height:1.1;letter-spacing:-.01em;margin-bottom:16px;text-wrap:balance}
+.foto{width:100%;height:auto}
+.schluss{padding:44px var(--rand) calc(44px + env(safe-area-inset-bottom))}
+.name{font-size:33px;margin:10px 0 36px}
+#nochmals{font:700 19px/1 "Alegreya Sans",system-ui,sans-serif;color:var(--band);background:var(--papier);border:0;border-radius:8px;padding:17px 22px;cursor:pointer}
+#nochmals:active{background:#8f1f22}
+:focus-visible{outline:3px solid var(--tinte);outline-offset:3px}
+
+/* ---------- Verpackung ---------- */
+#paket{display:none}
+.verpackt #paket{display:block;position:fixed;inset:0;height:100vh;height:100lvh;z-index:10;overflow:hidden;background:var(--papier);
+  touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.verpackt #paket.bereit{background:none}
+#paket{--mitte:44vh;--mitte:44svh}
+#papier{position:absolute;inset:0;width:100%;height:100%}
+.band{position:absolute;background-color:var(--band);transition:transform .75s cubic-bezier(.6,0,.8,.4)}
+.band-quer{left:0;right:0;height:42px;top:calc(var(--mitte) - 21px);box-shadow:0 3px 7px rgba(50,0,0,.4);
+  background-image:linear-gradient(transparent 4px,#c9b594 4px 5px,transparent 5px 37px,#c9b594 37px 38px,transparent 38px)}
+.band-hoch{top:0;bottom:0;width:42px;left:calc(50% - 21px);box-shadow:3px 0 7px rgba(50,0,0,.4);
+  background-image:linear-gradient(90deg,transparent 4px,#c9b594 4px 5px,transparent 5px 37px,#c9b594 37px 38px,transparent 38px)}
+#schleife{position:absolute;left:50%;top:var(--mitte);width:300px;height:330px;margin:-110px 0 0 -150px;padding:0;border:0;background:none;cursor:grab;touch-action:none;
+  transition:transform .75s cubic-bezier(.6,0,.8,.4),opacity .5s .25s}
+#schleife:focus-visible{outline-color:var(--band)}
+#schleife svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 5px rgba(50,0,0,.4))}
+.naht{fill:none;stroke:#b39d78;stroke-width:1.2;stroke-dasharray:4 3}
+.anhaenger{position:absolute;left:calc(50% - 158px);top:calc(var(--mitte) - 212px);padding:17px 22px 18px 38px;font-size:27px;line-height:1;color:#6d5133;
+  background:radial-gradient(circle at 20px 50%,#7d1719 5px,#b99b74 5.5px 7px,transparent 7.5px),#dcc6a7;border-radius:15px 22px 17px 24px/20px 17px 24px 18px;
+  transform:rotate(-7deg);box-shadow:0 4px 8px rgba(50,0,0,.4),inset 0 -3px 4px rgba(110,75,35,.28),inset 0 2px 2px rgba(255,255,255,.45);
+  text-shadow:0 1px 0 rgba(255,255,255,.55);transition:transform .8s cubic-bezier(.5,0,.9,.5)}
+#hinweis{position:absolute;left:50%;top:calc(var(--mitte) + 218px);transform:translateX(-50%);white-space:nowrap;background:var(--tinte);color:var(--band);font-weight:700;font-size:21px;line-height:1;padding:13px 18px 14px;border-radius:8px;pointer-events:none;transition:opacity .35s}
+
+.gelockert .band-quer{transform:translateX(105%)}
+.gelockert .band-hoch{transform:translateY(105%)}
+.gelockert #schleife{transform:translateY(90vh) rotate(14deg);opacity:0;pointer-events:none}
+.gelockert .anhaenger{transform:translate(-40px,120vh) rotate(-50deg)}
+#hinweis.weg{opacity:0}
+
+@media (prefers-reduced-motion:no-preference){
+  #schleife:not(.zieht) #ende-r{animation:zupf 2.6s ease-in-out 1s infinite}
+  @keyframes zupf{0%,60%,100%{transform:none}72%{transform:translateY(12px)}84%{transform:translateY(-2px)}}
+}
+@media (prefers-reduced-motion:reduce){.band,#schleife,.anhaenger{transition-duration:.01s;transition-delay:0s}}
