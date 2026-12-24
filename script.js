@@ -258,7 +258,7 @@
 
   function auspackenBeenden() {
     wurzel.classList.remove('verpackt', 'reisst');
-    themenfarbe.content = '#8dbfbf';
+    themenfarbe.content = '#7fae9a';
     inhalt.inert = false;
     scrollTo(0, 0);
   }

@@ -3,9 +3,9 @@
 @font-face{font-family:Lora;src:url(schriften/lora-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 
 :root{
-  --glasur:#8dbfbf;      /* türkise Glasur, wie die Tassen auf dem Markttisch */
+  --glasur:#7fae9a;      /* grüntürkise Glasur, wie die Tassen auf dem Markttisch */
   --ton:#d9c3a5;         /* roher Ton */
-  --tinte:#17393b;       /* dunkles Petrol */
+  --tinte:#12332a;       /* dunkles Tannengrün */
   --papier:#1d4633;      /* Tannengrün */
   --band:#f1e6d2;        /* Leinenband */
   --rand:max(24px,env(safe-area-inset-left));
