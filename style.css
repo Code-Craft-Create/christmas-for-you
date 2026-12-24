@@ -22,7 +22,7 @@ main{max-width:560px;margin:0 auto;background:var(--ton);overflow:hidden}
 .glasur{position:relative;z-index:1;background:var(--glasur)}
 .glasur-text{padding:calc(36px + env(safe-area-inset-top)) var(--rand) 14px;text-align:center}
 .gruss{text-wrap:balance}
-h1,h2,.name,.anhaenger{font-family:"Great Vibes",cursive;font-weight:400}
+h1,h2,.name{font-family:"Great Vibes",cursive;font-weight:400}
 h1{font-size:clamp(54px,17.6vw,96px);line-height:.98;margin:22px 0 18px;text-wrap:balance;
   /* in den Ton gestempelt */
   text-shadow:0 1px 0 rgba(255,255,255,.35)}
@@ -57,11 +57,7 @@ h2{font-size:clamp(36px,11.2vw,52px);line-height:1.1;margin-bottom:14px;text-wra
 #schleife{position:absolute;left:50%;top:var(--mitte);width:300px;height:330px;margin:-110px 0 0 -150px;padding:0;border:0;background:none;cursor:grab;touch-action:none}
 #schleife:focus-visible{outline-color:var(--band)}
 #schleife svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 5px 5px rgba(0,20,10,.5))}
-.naht{fill:none;stroke:#b39d78;stroke-width:1.2;stroke-dasharray:4 3}
-.anhaenger{position:absolute;left:calc(50% - 158px);top:calc(var(--mitte) - 212px);padding:15px 24px 13px 40px;font-size:35px;line-height:1;color:#6d5133;
-  background:radial-gradient(circle at 20px 50%,#143325 5px,#b99b74 5.5px 7px,transparent 7.5px),#dcc6a7;border-radius:15px 22px 17px 24px/20px 17px 24px 18px;
-  transform:rotate(-7deg);box-shadow:0 4px 8px rgba(0,20,10,.5),inset 0 -3px 4px rgba(110,75,35,.28),inset 0 2px 2px rgba(255,255,255,.45);
-  text-shadow:0 1px 0 rgba(255,255,255,.55);transition:transform .8s cubic-bezier(.5,0,.9,.5)}
+.naht{fill:none;stroke:#c9b594;stroke-width:1}
 
 #baender{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 /* Ab hier übernehmen die beweglichen Bänder auf #baender */
@@ -69,10 +65,9 @@ h2{font-size:clamp(36px,11.2vw,52px);line-height:1.1;margin-bottom:14px;text-wra
 .gelockert #schleife{pointer-events:none}
 #knoten{transition:transform .2s ease-out,opacity .2s ease-out}
 .gelockert #knoten{transform:scale(1.5,.7);opacity:0}
-.gelockert .anhaenger{transform:translate(-40px,140vh) rotate(-50deg)}
 
 @media (prefers-reduced-motion:no-preference){
   #schleife:not(.zieht) #ende-r{animation:zupf 2.6s ease-in-out 1s infinite}
   @keyframes zupf{0%,60%,100%{transform:none}72%{transform:translateY(12px)}84%{transform:translateY(-2px)}}
 }
-@media (prefers-reduced-motion:reduce){#knoten,.anhaenger{transition-duration:.01s;transition-delay:0s}}
+@media (prefers-reduced-motion:reduce){#knoten{transition-duration:.01s;transition-delay:0s}}
