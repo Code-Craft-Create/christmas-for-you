@@ -32,10 +32,8 @@ h1{font-size:clamp(54px,17.6vw,96px);line-height:.98;margin:22px 0 18px;text-wra
 .brief{padding:44px var(--rand)}
 h2{font-size:clamp(36px,11.2vw,52px);line-height:1.1;margin-bottom:14px;text-wrap:balance}
 .foto{width:100%;height:auto}
-.schluss{padding:44px var(--rand) calc(44px + env(safe-area-inset-bottom))}
-.name{font-size:46px;line-height:1.2;margin:8px 0 34px}
-#nochmals{font:600 17px/1 Lora,Georgia,serif;color:var(--band);background:var(--papier);border:0;border-radius:8px;padding:17px 22px;cursor:pointer}
-#nochmals:active{background:#143325}
+.schluss{padding:44px var(--rand) calc(44px + env(safe-area-inset-bottom));text-align:center}
+.name{font-size:46px;line-height:1.2;margin:8px 0 0}
 :focus-visible{outline:3px solid var(--tinte);outline-offset:3px}
 
 /* ---------- Verpackung ---------- */

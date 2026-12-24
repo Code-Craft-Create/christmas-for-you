@@ -532,7 +532,6 @@
     // Drehen des Handys; die Safari-Leisten ändern nur die Höhe und stören nicht
     if (wurzel.classList.contains('verpackt') && !fertig && paket.clientWidth !== breite) einpacken();
   });
-  document.getElementById('nochmals').addEventListener('click', () => { scrollTo(0, 0); location.reload(); });
 
   inhalt.inert = true;
   scrollTo(0, 0);
